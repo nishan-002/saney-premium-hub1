@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  pages: write
   id-token: write
 
 jobs:
@@ -17,9 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v1
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v2
         with:
-          # folder where your built site lives, e.g., my shop folder or build folder
-          # change this to the folder containing your index.html
           path: './my shop'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v1
